@@ -16,6 +16,19 @@
   --border-strong: rgba(105, 75, 28, 0.25);
 }
 
+/* ── Cyber / Young mode overrides ── */
+[data-mode="young"] {
+  --fg: #e0e0e6;
+  --mid: #a6a6b5;
+  --muted: #6b6b78;
+  --surface: rgba(27, 27, 34, 0.85);
+  --surface-strong: #1b1b22;
+  --surface-hover: rgba(37, 37, 45, 0.92);
+  --bg: #0e0e14;
+  --border: rgba(0, 240, 255, 0.15);
+  --border-strong: rgba(0, 240, 255, 0.35);
+}
+
 html {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -43,4 +56,141 @@ select:focus-visible,
 a:focus-visible {
   outline: 2px solid rgba(185, 139, 45, 0.55);
   outline-offset: 3px;
+}
+
+/* ── Cyber animations ── */
+
+/* Glitch text effect */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.8;
+  pointer-events: none;
+}
+.glitch::before {
+  color: #00f0ff;
+  z-index: -1;
+  animation: glitch-anim 3s infinite linear alternate-reverse;
+}
+.glitch::after {
+  color: #bd00ff;
+  z-index: -2;
+  animation: glitch-anim2 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0%   { clip-path: inset(40% 0 61% 0); transform: translate(-2px, 0); }
+  20%  { clip-path: inset(92% 0 1% 0);  transform: translate(2px, 0); }
+  40%  { clip-path: inset(43% 0 1% 0);  transform: translate(-2px, 0); }
+  60%  { clip-path: inset(25% 0 58% 0); transform: translate(2px, 0); }
+  80%  { clip-path: inset(54% 0 7% 0);  transform: translate(-2px, 0); }
+  100% { clip-path: inset(58% 0 43% 0); transform: translate(2px, 0); }
+}
+@keyframes glitch-anim2 {
+  0%   { clip-path: inset(10% 0 80% 0); transform: translate(2px, 0); }
+  20%  { clip-path: inset(40% 0 20% 0); transform: translate(-2px, 0); }
+  40%  { clip-path: inset(70% 0 10% 0); transform: translate(2px, 0); }
+  60%  { clip-path: inset(20% 0 50% 0); transform: translate(-2px, 0); }
+  80%  { clip-path: inset(50% 0 30% 0); transform: translate(2px, 0); }
+  100% { clip-path: inset(80% 0 5% 0);  transform: translate(-2px, 0); }
+}
+
+/* Scanline overlay */
+.scanline-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 240, 255, 0.015) 2px,
+    rgba(0, 240, 255, 0.015) 4px
+  );
+}
+
+/* Moving scanline bar */
+.scanline-bar {
+  position: fixed;
+  top: -100px;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  pointer-events: none;
+  z-index: 9998;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 240, 255, 0.04),
+    rgba(0, 240, 255, 0.08),
+    rgba(0, 240, 255, 0.04),
+    transparent
+  );
+  animation: scanline-move 6s linear infinite;
+}
+@keyframes scanline-move {
+  0%   { top: -100px; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* Neon flicker */
+@keyframes neon-flicker {
+  0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+    opacity: 1;
+  }
+  20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+    opacity: 0.7;
+  }
+}
+
+/* Jitter on hover */
+@keyframes jitter {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-1px, 1px); }
+  50%  { transform: translate(1px, -1px); }
+  75%  { transform: translate(-1px, -1px); }
+  100% { transform: translate(1px, 1px); }
+}
+
+/* Neon pulse for buttons/links */
+@keyframes neonPulse {
+  0%, 100% { box-shadow: inset 0 0 10px rgba(0, 240, 255, 0.1), 0 0 10px rgba(0, 240, 255, 0.12); }
+  50%      { box-shadow: inset 0 0 14px rgba(0, 240, 255, 0.18), 0 0 18px rgba(0, 240, 255, 0.2); }
+}
+
+/* Shimmer sweep for primary buttons */
+@keyframes shimmer {
+  0%   { left: -100%; }
+  40%  { left: 100%; }
+  100% { left: 100%; }
+}
+
+/* Purple neon pulse for ext links */
+@keyframes neonPulsePurple {
+  0%, 100% { box-shadow: inset 0 0 8px rgba(189, 0, 255, 0.06), 0 0 8px rgba(189, 0, 255, 0.08); }
+  50%      { box-shadow: inset 0 0 12px rgba(189, 0, 255, 0.14), 0 0 16px rgba(189, 0, 255, 0.16); }
+}
+
+/* Cyber text glow for lit-mode buttons (color+shadow only, no opacity) */
+@keyframes cyberTextGlow {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% {
+    color: #00c8d4;
+    text-shadow: 0 0 8px rgba(0, 200, 212, 0.5);
+  }
+  20%, 24%, 55% {
+    color: #008a94;
+    text-shadow: 0 0 2px rgba(0, 200, 212, 0.2);
+  }
 }

@@ -15,17 +15,19 @@
     linear-gradient(155deg, #fff9ea 0%, #fbf1dd 48%, #f6ead6 100%);
 }
 
+/* ── Cyber / Young mode ── */
 .main[data-mode="young"] {
-  --accent: #c99d8b;
-  --accent-dark: #946d62;
-  --accent-soft: rgba(201, 157, 139, 0.18);
-  --title-color: #bd907a;
-  --number-color: #9a8061;
-  --card-bg: rgba(255, 252, 245, 0.86);
+  --accent: #00f0ff;
+  --accent-dark: #00b8c5;
+  --accent-soft: rgba(0, 240, 255, 0.12);
+  --title-color: #00f0ff;
+  --number-color: #00f0ff;
+  --ink-strong: #e0e0e6;
+  --card-bg: rgba(19, 19, 25, 0.92);
   background:
-    radial-gradient(circle at 18% 8%, rgba(255, 255, 255, 0.95), transparent 30%),
-    radial-gradient(circle at 86% 18%, rgba(213, 176, 156, 0.22), transparent 28%),
-    linear-gradient(155deg, #fff9ea 0%, #fbf1df 55%, #f7ead8 100%);
+    radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(189, 0, 255, 0.06) 0%, transparent 50%),
+    #0e0e14;
 }
 
 .inputScreen,
@@ -56,6 +58,13 @@
   margin-bottom: clamp(1.9rem, 5vh, 2.7rem);
 }
 
+/* ── Cyber siteTag ── */
+.main[data-mode="young"] .siteTag {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.2em;
+  color: rgba(0, 240, 255, 0.5);
+}
+
 .inputTitle {
   max-width: 100%;
   margin: 0 auto 1rem;
@@ -66,6 +75,13 @@
   letter-spacing: -0.055em;
   text-wrap: balance;
   word-break: keep-all;
+}
+
+/* ── Cyber inputTitle ── */
+.main[data-mode="young"] .inputTitle {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
 }
 
 .inputSub {
@@ -79,6 +95,12 @@
   word-break: keep-all;
 }
 
+/* ── Cyber inputSub ── */
+.main[data-mode="young"] .inputSub {
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  color: #a6a6b5;
+}
+
 .datePanel {
   width: min(100%, 460px);
   margin: 0 auto 1.15rem;
@@ -88,6 +110,15 @@
   box-shadow: 0 24px 80px rgba(96, 65, 28, 0.09);
   backdrop-filter: blur(18px);
   padding: 0.72rem;
+}
+
+/* ── Cyber datePanel ── */
+.main[data-mode="young"] .datePanel {
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  border-radius: 8px;
+  background: rgba(19, 19, 25, 0.9);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.08), inset 0 0 10px rgba(0, 240, 255, 0.03);
+  backdrop-filter: blur(10px);
 }
 
 .dateRow {
@@ -123,6 +154,27 @@
   background: var(--surface-hover);
 }
 
+/* ── Cyber dateRow select ── */
+.main[data-mode="young"] .dateRow select {
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  border-radius: 4px;
+  background: #0a0a0f;
+  color: #00f0ff;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  text-shadow: 0 0 5px rgba(0, 240, 255, 0.5);
+  box-shadow: inset 0 0 8px rgba(0, 240, 255, 0.1);
+}
+
+.main[data-mode="young"] .dateRow select:first-child {
+  background: #0a0a0f;
+  border-color: rgba(0, 240, 255, 0.3);
+}
+
+.main[data-mode="young"] .dateRow select:hover {
+  border-color: rgba(0, 240, 255, 0.6);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.3), inset 0 0 8px rgba(0, 240, 255, 0.15);
+}
+
 .errorText,
 .privacyNote,
 .message {
@@ -134,6 +186,11 @@
 .errorText {
   color: #a94d3f;
   margin-top: 0.72rem;
+}
+
+/* ── Cyber errorText ── */
+.main[data-mode="young"] .errorText {
+  color: #ff2d55;
 }
 
 .goBtn,
@@ -170,9 +227,54 @@
   transform: scale(0.98);
 }
 
+/* ── Cyber goBtn ── */
+.main[data-mode="young"] .goBtn {
+  position: relative;
+  border: 1px solid rgba(0, 240, 255, 0.6);
+  border-radius: 2px;
+  background: linear-gradient(135deg, #00f0ff, #00c8d4);
+  color: #000;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.5), 0 0 60px rgba(0, 240, 255, 0.15);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  animation: neonPulse 2.5s ease-in-out infinite;
+  overflow: hidden;
+}
+
+.main[data-mode="young"] .goBtn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: shimmer 3s infinite;
+}
+
+.main[data-mode="young"] .goBtn:hover {
+  box-shadow: 0 0 35px rgba(0, 240, 255, 0.7), 0 0 80px rgba(0, 240, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.main[data-mode="young"] .goBtn:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+}
+
 .privacyNote {
   margin-top: 1rem;
   color: var(--muted);
+}
+
+/* ── Cyber privacyNote ── */
+.main[data-mode="young"] .privacyNote {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(0, 240, 255, 0.35);
 }
 
 .loadingScreen {
@@ -194,12 +296,24 @@
   letter-spacing: -0.065em;
 }
 
+/* ── Cyber loadingNum ── */
+.main[data-mode="young"] .loadingNum {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  text-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+}
+
 .loadingDesc {
   margin-top: 0.9rem;
   font-size: 15px;
   line-height: 1.65;
   color: var(--mid);
   text-wrap: balance;
+}
+
+/* ── Cyber loadingDesc ── */
+.main[data-mode="young"] .loadingDesc {
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  color: #a6a6b5;
 }
 
 .dots {
@@ -220,6 +334,12 @@
 
 .dots span:nth-child(2) { animation-delay: 0.15s; }
 .dots span:nth-child(3) { animation-delay: 0.3s; }
+
+/* ── Cyber dots ── */
+.main[data-mode="young"] .dots span {
+  background: #00f0ff;
+  box-shadow: 0 0 6px rgba(0, 240, 255, 0.6);
+}
 
 @keyframes bounce {
   0%, 80%, 100% { transform: translateY(0); opacity: 0.32; }
@@ -244,6 +364,15 @@
   white-space: nowrap;
 }
 
+/* ── Cyber resYouHave ── */
+.main[data-mode="young"] .resYouHave,
+.main[data-mode="young"] .cardYouHave {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(0, 240, 255, 0.6);
+}
+
 .resBig {
   font-size: clamp(88px, 23vw, 122px);
   font-weight: 780;
@@ -252,6 +381,12 @@
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.075em;
   animation: popIn 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ── Cyber resBig ── */
+.main[data-mode="young"] .resBig {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  text-shadow: 0 0 30px rgba(0, 240, 255, 0.5), 0 0 60px rgba(0, 240, 255, 0.2);
 }
 
 @keyframes popIn {
@@ -264,6 +399,12 @@
   font-size: 17px;
   line-height: 1.35;
   color: #786851;
+}
+
+/* ── Cyber resUnit ── */
+.main[data-mode="young"] .resUnit {
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  color: #a6a6b5;
 }
 
 .todayNote {
@@ -279,6 +420,17 @@
   text-wrap: balance;
 }
 
+/* ── Cyber todayNote ── */
+.main[data-mode="young"] .todayNote {
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  border-radius: 4px;
+  background: rgba(0, 240, 255, 0.08);
+  color: #00f0ff;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
 .statsStrip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -289,12 +441,25 @@
   backdrop-filter: blur(16px);
 }
 
+/* ── Cyber statsStrip ── */
+.main[data-mode="young"] .statsStrip {
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(19, 19, 25, 0.85);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.08);
+}
+
 .statCell {
   padding: 1rem 0.45rem 0.92rem;
 }
 
 .statCell + .statCell {
   border-left: 0.5px solid var(--border);
+}
+
+/* ── Cyber statCell divider ── */
+.main[data-mode="young"] .statCell + .statCell {
+  border-left: 1px solid rgba(0, 240, 255, 0.15);
 }
 
 .statN {
@@ -307,12 +472,27 @@
   white-space: nowrap;
 }
 
+/* ── Cyber statN ── */
+.main[data-mode="young"] .statN {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  color: #00f0ff;
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+}
+
 .statL {
   margin-top: 5px;
   font-size: 11px;
   line-height: 1.35;
   color: var(--muted);
   white-space: nowrap;
+}
+
+/* ── Cyber statL ── */
+.main[data-mode="young"] .statL {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #6b6b78;
 }
 
 .progressWrap {
@@ -334,6 +514,20 @@
   transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* ── Cyber progress bar ── */
+.main[data-mode="young"] .pbarTrack {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(37, 37, 45, 0.8);
+  border: 1px solid rgba(0, 240, 255, 0.1);
+}
+
+.main[data-mode="young"] .pbarFill {
+  border-radius: 3px;
+  background: linear-gradient(90deg, #00f0ff, #bd00ff);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.4), 0 0 24px rgba(0, 240, 255, 0.2);
+}
+
 .pbarLabels {
   display: flex;
   justify-content: space-between;
@@ -341,6 +535,14 @@
   color: var(--muted);
   font-size: 10px;
   line-height: 1.2;
+}
+
+/* ── Cyber pbarLabels ── */
+.main[data-mode="young"] .pbarLabels {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(0, 240, 255, 0.4);
 }
 
 .shareCard {
@@ -365,12 +567,33 @@
   background: rgba(232, 210, 176, 0.5);
 }
 
+/* ── Cyber shareCard ── */
+.main[data-mode="young"] .shareCard {
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.04) 0%, rgba(189, 0, 255, 0.04) 100%);
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.1), inset 0 0 15px rgba(0, 240, 255, 0.03);
+  backdrop-filter: blur(10px);
+}
+
+.main[data-mode="young"] .shareCard::before {
+  background: rgba(0, 240, 255, 0.06);
+  filter: blur(40px);
+}
+
 .cardDeco {
   position: absolute;
   right: 1.25rem;
   top: 1.15rem;
   color: var(--accent);
   opacity: 0.24;
+}
+
+/* ── Cyber cardDeco ── */
+.main[data-mode="young"] .cardDeco {
+  color: #00f0ff;
+  opacity: 0.15;
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
 }
 
 .cardBadge {
@@ -386,6 +609,17 @@
   white-space: nowrap;
 }
 
+/* ── Cyber cardBadge ── */
+.main[data-mode="young"] .cardBadge {
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  border-radius: 4px;
+  background: rgba(0, 240, 255, 0.08);
+  color: #00f0ff;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .cardNum {
   margin-top: 0.12rem;
   color: var(--number-color);
@@ -397,6 +631,12 @@
   white-space: nowrap;
 }
 
+/* ── Cyber cardNum ── */
+.main[data-mode="young"] .cardNum {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  text-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+}
+
 .cardUnit {
   margin-top: 0.38rem;
   color: #786851;
@@ -404,10 +644,21 @@
   line-height: 1.35;
 }
 
+/* ── Cyber cardUnit ── */
+.main[data-mode="young"] .cardUnit {
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  color: #a6a6b5;
+}
+
 .cardDivider {
   height: 1px;
   margin: 1.25rem 0;
   background: var(--border);
+}
+
+/* ── Cyber cardDivider ── */
+.main[data-mode="young"] .cardDivider {
+  background: linear-gradient(90deg, rgba(0, 240, 255, 0.4), transparent, rgba(189, 0, 255, 0.4));
 }
 
 .cardQuote {
@@ -421,12 +672,25 @@
   text-wrap: pretty;
 }
 
+/* ── Cyber cardQuote ── */
+.main[data-mode="young"] .cardQuote {
+  font-family: 'Bricolage Grotesk', system-ui, sans-serif;
+  color: #e0e0e6;
+}
+
 .cardAuthor {
   margin-top: 0.8rem;
   color: #85715c;
   font-size: 12px;
   line-height: 1.55;
   word-break: keep-all;
+}
+
+/* ── Cyber cardAuthor ── */
+.main[data-mode="young"] .cardAuthor {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  color: rgba(0, 240, 255, 0.5);
+  letter-spacing: 0.05em;
 }
 
 .cardFooter {
@@ -439,6 +703,14 @@
   font-size: 10px;
   line-height: 1.5;
   letter-spacing: 0.02em;
+}
+
+/* ── Cyber cardFooter ── */
+.main[data-mode="young"] .cardFooter {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(0, 240, 255, 0.3);
 }
 
 .actionRow {
@@ -461,6 +733,13 @@
   color: #7c6a55;
 }
 
+/* Lit-mode cyber text styling (keeps button shape/background unchanged) */
+.main:not([data-mode="young"]) .actBtn {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  color: #00c8d4;
+  animation: cyberTextGlow 4s ease-in-out infinite;
+}
+
 .actBtn:hover {
   background: rgba(255, 255, 255, 0.88);
   border-color: var(--border-strong);
@@ -479,10 +758,84 @@
   opacity: 0.62;
 }
 
+/* ── Cyber action buttons ── */
+.main[data-mode="young"] .actBtn {
+  position: relative;
+  border: 1px solid rgba(0, 240, 255, 0.5);
+  border-radius: 2px;
+  background: transparent;
+  color: #00f0ff;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 12px rgba(0, 240, 255, 0.1), 0 0 12px rgba(0, 240, 255, 0.15);
+  animation: neonPulse 3s ease-in-out infinite;
+  overflow: hidden;
+}
+
+.main[data-mode="young"] .actBtn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.15), transparent);
+  transition: left 0.5s;
+}
+
+.main[data-mode="young"] .actBtn:hover::before {
+  left: 100%;
+}
+
+.main[data-mode="young"] .actBtn:hover {
+  background: #00f0ff;
+  color: #000;
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.6), inset 0 0 20px rgba(0, 240, 255, 0.3);
+  text-shadow: none;
+}
+
+.main[data-mode="young"] .actBtnPrimary {
+  position: relative;
+  border: 1px solid rgba(0, 240, 255, 0.6);
+  border-radius: 2px;
+  background: linear-gradient(135deg, #00f0ff, #00c8d4);
+  color: #000;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.5), 0 0 60px rgba(0, 240, 255, 0.15);
+  animation: neonPulse 2.5s ease-in-out infinite;
+  overflow: hidden;
+}
+
+.main[data-mode="young"] .actBtnPrimary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  animation: shimmer 3s infinite;
+}
+
+.main[data-mode="young"] .actBtnPrimary:hover {
+  box-shadow: 0 0 35px rgba(0, 240, 255, 0.7), 0 0 80px rgba(0, 240, 255, 0.2);
+}
+
 .message {
   min-height: 22px;
   margin-top: 0.6rem;
   color: var(--accent-dark);
+}
+
+/* ── Cyber message ── */
+.main[data-mode="young"] .message {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  color: #00f0ff;
 }
 
 .linksRow {
@@ -518,6 +871,51 @@
   transform: translateY(-1px);
 }
 
+/* ── Cyber extLink ── */
+.main[data-mode="young"] .extLink {
+  position: relative;
+  border: 1px solid rgba(189, 0, 255, 0.4);
+  border-radius: 2px;
+  background: rgba(27, 27, 34, 0.7);
+  color: #bd00ff;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  box-shadow: inset 0 0 10px rgba(189, 0, 255, 0.08), 0 0 10px rgba(189, 0, 255, 0.1);
+  animation: neonPulsePurple 3.5s ease-in-out infinite;
+  overflow: hidden;
+}
+
+.main[data-mode="young"] .extLink::before {
+  content: '⬡';
+  margin-right: 6px;
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.main[data-mode="young"] .extLink::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(189, 0, 255, 0.12), transparent);
+  transition: left 0.5s;
+}
+
+.main[data-mode="young"] .extLink:hover {
+  border-color: rgba(189, 0, 255, 0.7);
+  background: rgba(189, 0, 255, 0.12);
+  color: #e080ff;
+  box-shadow: 0 0 25px rgba(189, 0, 255, 0.3), inset 0 0 15px rgba(189, 0, 255, 0.15);
+  text-shadow: 0 0 8px rgba(189, 0, 255, 0.5);
+}
+
+.main[data-mode="young"] .extLink:hover::after {
+  left: 100%;
+}
+
 .resetBtn {
   display: block;
   width: 100%;
@@ -529,6 +927,26 @@
   font-size: 13px;
 }
 
+/* ── Cyber resetBtn ── */
+.main[data-mode="young"] .resetBtn {
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  border-radius: 4px;
+  padding: 12px 24px;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #00f0ff;
+  background: transparent;
+  transition: all 0.2s;
+}
+
+.main[data-mode="young"] .resetBtn:hover {
+  background: #00f0ff;
+  color: #000;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+}
+
 .resetBtn:hover,
 .homeLink:hover {
   color: var(--mid);
@@ -537,6 +955,75 @@
 .homeLink {
   display: inline-block;
   margin-top: 1.5rem;
+}
+
+/* ── Cyber homeLink ── */
+.main[data-mode="young"] .homeLink {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.2em;
+  color: rgba(0, 240, 255, 0.35);
+}
+
+.main[data-mode="young"] .homeLink:hover {
+  color: #00f0ff;
+}
+
+/* ── Cyber grid background ── */
+.cyberGrid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.03;
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* ── Cyber corner decorations ── */
+.cyberCorner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+.cyberCornerTl {
+  top: 0; left: 0;
+  border-top: 2px solid #00f0ff;
+  border-left: 2px solid #00f0ff;
+}
+.cyberCornerTr {
+  top: 0; right: 0;
+  border-top: 2px solid #00f0ff;
+  border-right: 2px solid #00f0ff;
+}
+.cyberCornerBl {
+  bottom: 0; left: 0;
+  border-bottom: 2px solid #00f0ff;
+  border-left: 2px solid #00f0ff;
+}
+.cyberCornerBr {
+  bottom: 0; right: 0;
+  border-bottom: 2px solid #00f0ff;
+  border-right: 2px solid #00f0ff;
+}
+
+/* ── Cyber encrypted badge ── */
+.cyberBadge {
+  position: absolute;
+  top: -1px;
+  right: 48px;
+  background: #bd00ff;
+  color: #000;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 12px;
+  transform: skewX(-12deg);
+  animation: neon-flicker 4s infinite;
 }
 
 @media (max-width: 380px) {

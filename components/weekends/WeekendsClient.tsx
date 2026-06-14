@@ -14,6 +14,7 @@ import {
   getDefaultMode,
   isWeekendToday,
   pickQuote,
+  renderQuoteText,
   type Mode,
   type Quote,
   type ResultData,
@@ -55,8 +56,10 @@ export default function WeekendsClient() {
   const maxDay = useMemo(() => getDaysInMonth(year, month), [year, month]);
   const days = useMemo(() => Array.from({ length: maxDay }, (_, index) => index + 1), [maxDay]);
 
-  const accentColor = "#c7a18a";
-  const badgeLabel = mode === "young" ? "抽象年轻系" : "文学经典系";
+  const isYoung = mode === "young";
+  const accentColor = isYoung ? "#00f0ff" : "#c7a18a";
+  const ringTrackColor = isYoung ? "rgba(0, 240, 255, 0.14)" : "rgba(127, 105, 54, 0.14)";
+  const badgeLabel = isYoung ? "抽象年轻系" : "文学经典系";
 
   const clearAsyncWork = useCallback(() => {
     if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
@@ -89,7 +92,7 @@ export default function WeekendsClient() {
     ctx.clearRect(0, 0, size, size);
     ctx.beginPath();
     ctx.arc(48, 48, 40, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(127, 105, 54, 0.14)";
+    ctx.strokeStyle = ringTrackColor;
     ctx.lineWidth = 6;
     ctx.stroke();
 
@@ -99,7 +102,7 @@ export default function WeekendsClient() {
     ctx.lineWidth = 6;
     ctx.lineCap = "round";
     ctx.stroke();
-  }, [accentColor]);
+  }, [accentColor, ringTrackColor]);
 
   useEffect(() => {
     if (day > maxDay) setDay(maxDay);
@@ -222,13 +225,36 @@ export default function WeekendsClient() {
 
   return (
     <main className={styles.main} data-mode={mode}>
+      {/* Cyber decorations - only visible in young mode */}
+      {isYoung && <div className={styles.cyberGrid} aria-hidden="true" />}
+      {isYoung && <div className="scanline-overlay" aria-hidden="true" />}
+      {isYoung && <div className="scanline-bar" aria-hidden="true" />}
+
       {screen === "input" && (
         <section className={styles.inputScreen} aria-labelledby="weekends-title">
           <p className={styles.siteTag}>{DISPLAY_DOMAIN}</p>
-          <h1 id="weekends-title" className={styles.inputTitle}>周末余额计算器</h1>
+          <h1 id="weekends-title" className={styles.inputTitle}>
+            {isYoung ? (
+              <>
+                <span className="glitch" data-text="周末余额">周末余额</span>
+                <span className="glitch" data-text="计算器" style={{ color: "#bd00ff" }}>计算器</span>
+              </>
+            ) : (
+              "周末余额计算器"
+            )}
+          </h1>
           <p className={styles.inputSub}>人生限定周末 输入生日 看看你的快乐份额还剩几格</p>
 
-          <div className={styles.datePanel}>
+          <div className={styles.datePanel} style={{ position: "relative" }}>
+            {isYoung && (
+              <>
+                <div className={`${styles.cyberCorner} ${styles.cyberCornerTl}`} aria-hidden="true" />
+                <div className={`${styles.cyberCorner} ${styles.cyberCornerTr}`} aria-hidden="true" />
+                <div className={`${styles.cyberCorner} ${styles.cyberCornerBl}`} aria-hidden="true" />
+                <div className={`${styles.cyberCorner} ${styles.cyberCornerBr}`} aria-hidden="true" />
+                <div className={styles.cyberBadge} aria-hidden="true">Encrypted Local</div>
+              </>
+            )}
             <div className={styles.dateRow}>
               <select aria-label="出生年份" value={year} onChange={(event) => setYear(Number(event.target.value))}>
                 {years.map((item) => <option key={item} value={item}>{item}年</option>)}
@@ -244,7 +270,9 @@ export default function WeekendsClient() {
           </div>
 
           <button className={styles.goBtn} onClick={handleGo}>算一算</button>
-          <p className={styles.privacyNote}>只在本机计算 不上传生日</p>
+          <p className={styles.privacyNote}>
+            {isYoung ? "Security: Local Data Only" : "只在本机计算 不上传生日"}
+          </p>
         </section>
       )}
 
@@ -261,7 +289,15 @@ export default function WeekendsClient() {
         <section className={styles.resultScreen}>
           <div className={styles.resHero}>
             <div className={styles.resYouHave}>你还剩</div>
-            <div className={styles.resBig}>{formatNumber(result.futureWeekends)}</div>
+            <div className={styles.resBig}>
+              {isYoung ? (
+                <span className="glitch" data-text={formatNumber(result.futureWeekends)}>
+                  {formatNumber(result.futureWeekends)}
+                </span>
+              ) : (
+                formatNumber(result.futureWeekends)
+              )}
+            </div>
             <div className={styles.resUnit}>个周末</div>
             {isWeekendToday() && <div className={styles.todayNote}>今天就是其中一个 别全刷没了</div>}
           </div>
@@ -276,30 +312,41 @@ export default function WeekendsClient() {
             <div className={styles.pbarTrack}>
               <div className={styles.pbarFill} style={{ width: `${progressWidth}%` }} />
             </div>
-            <div className={styles.pbarLabels}><span>出生</span><span>80岁</span></div>
+            <div className={styles.pbarLabels}>
+              <span>{isYoung ? "START_LIFE" : "出生"}</span>
+              <span>{isYoung ? "EST_END [80Y]" : "80岁"}</span>
+            </div>
           </div>
 
           <article className={styles.shareCard}>
-            <div className={styles.cardDeco}>◆</div>
+            <div className={styles.cardDeco}>{isYoung ? "⬡" : "◆"}</div>
             <div className={styles.cardBadge}>{badgeLabel}</div>
             <div className={styles.cardYouHave}>你还剩</div>
-            <div className={styles.cardNum}>{formatNumber(result.futureWeekends)}</div>
+            <div className={styles.cardNum}>
+              {isYoung ? (
+                <span className="glitch" data-text={formatNumber(result.futureWeekends)}>
+                  {formatNumber(result.futureWeekends)}
+                </span>
+              ) : (
+                formatNumber(result.futureWeekends)
+              )}
+            </div>
             <div className={styles.cardUnit}>个周末</div>
             <div className={styles.cardDivider} />
-            <p className={styles.cardQuote}>{quote.text}</p>
+            <p className={styles.cardQuote}>{renderQuoteText(quote.text, result)}</p>
             <p className={styles.cardAuthor}>{quote.author}</p>
             <footer className={styles.cardFooter}>
-              <span>已活 {formatNumber(result.totalDays)} 天 人生进度 {result.percent}%</span>
+              <span>{isYoung ? `Alive ${formatNumber(result.totalDays)} Days // Proc ${result.percent}%` : `已活 ${formatNumber(result.totalDays)} 天 人生进度 ${result.percent}%`}</span>
               <span>{DISPLAY_DOMAIN}</span>
             </footer>
           </article>
 
           <div className={styles.actionRow}>
-            <button className={styles.actBtn} onClick={handleCopy}>复制文案</button>
+            <button className={styles.actBtn} onClick={handleCopy}>{isYoung ? "Copy Text" : "复制文案"}</button>
             <button className={styles.actBtnPrimary} onClick={handlePoster} disabled={posterBusy}>
-              {posterBusy ? "生成中" : "分享图"}
+              {posterBusy ? "生成中" : isYoung ? "Share Map" : "分享图"}
             </button>
-            <button className={styles.actBtn} onClick={handleSwitchMode}>换语气</button>
+            <button className={styles.actBtn} onClick={handleSwitchMode}>{isYoung ? "Switch Vibe" : "换语气"}</button>
           </div>
           {message && <div className={styles.message} aria-live="polite">{message}</div>}
 
@@ -308,7 +355,7 @@ export default function WeekendsClient() {
             <a href="https://su-shi.starfluxes.com" className={styles.extLink}>看苏轼当时在哪里</a>
           </div>
 
-          <button className={styles.resetBtn} onClick={reset}>重新计算</button>
+          <button className={styles.resetBtn} onClick={reset}>{isYoung ? "Reboot Calculation" : "重新计算"}</button>
           <a className={styles.homeLink} href={PROJECT_URL}>{DISPLAY_DOMAIN}</a>
         </section>
       )}
