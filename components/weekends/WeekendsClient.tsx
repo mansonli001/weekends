@@ -59,7 +59,6 @@ export default function WeekendsClient() {
   const isYoung = mode === "young";
   const accentColor = isYoung ? "#00f0ff" : "#c7a18a";
   const ringTrackColor = isYoung ? "rgba(0, 240, 255, 0.14)" : "rgba(127, 105, 54, 0.14)";
-  const badgeLabel = isYoung ? "抽象年轻系" : "文学经典系";
 
   const clearAsyncWork = useCallback(() => {
     if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
@@ -320,7 +319,6 @@ export default function WeekendsClient() {
 
           <article className={styles.shareCard}>
             <div className={styles.cardDeco}>{isYoung ? "⬡" : "◆"}</div>
-            <div className={styles.cardBadge}>{badgeLabel}</div>
             <div className={styles.cardYouHave}>你还剩</div>
             <div className={styles.cardNum}>
               {isYoung ? (
